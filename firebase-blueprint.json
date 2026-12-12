@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered BLEPP Psychometrician (RPm) examinee profile and account status (passwords never stored here).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 30, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authProvider": { "type": "string", "enum": ["google", "password"] },
+        "targetTrack": { "type": "string", "enum": ["RPm"] },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "username", "displayName", "authProvider", "targetTrack", "accountStatus", "role", "createdAt", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique lowercase username reservation lookup document without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 30, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "BLEPP Psychometrician (RPm) practice or mock examination multiple-choice question with rationales and references.",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "track": { "type": "string", "enum": ["RPm"] },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "topic": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Moderate", "Difficult"] },
+        "questionText": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "choices": { "type": "array" },
+        "correctAnswer": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "rationale": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "choiceExplanations": { "type": "object" },
+        "references": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "referenceSection": { "type": "string", "maxLength": 300 },
+        "verificationStatus": { "type": "string", "enum": ["Verified", "Sample Content", "Requires Reference Verification"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "track", "subject", "topic", "difficulty", "questionText", "choices", "correctAnswer", "rationale", "choiceExplanations", "references", "referenceSection", "verificationStatus", "isActive", "createdAt", "updatedAt"]
+    },
+    "MockExam": {
+      "title": "MockExam",
+      "description": "Timed BLEPP RPm mock examination blueprint (1 minute per question).",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "track": { "type": "string", "enum": ["RPm"] },
+        "subjects": { "type": "array" },
+        "questionIds": { "type": "array" },
+        "durationMinutes": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "instructions": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "title", "description", "track", "subjects", "questionIds", "durationMinutes", "totalQuestions", "instructions", "isActive", "createdAt", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Immutable completed mock examination attempt for a registered user.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "track": { "type": "string", "enum": ["RPm"] },
+        "answers": { "type": "object" },
+        "subjectBreakdown": { "type": "object" },
+        "score": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "incorrectCount": { "type": "number" },
+        "unansweredCount": { "type": "number" },
+        "percentage": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attemptId", "userId", "examId", "examTitle", "track", "answers", "subjectBreakdown", "score", "totalQuestions", "correctCount", "incorrectCount", "unansweredCount", "percentage", "durationSeconds", "completedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Registered user bookmarked question record.",
+      "type": "object",
+      "properties": {
+        "bookmarkId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookmarkId", "userId", "questionId", "subject", "createdAt"]
+    },
+    "FlagReport": {
+      "title": "FlagReport",
+      "description": "User-submitted issue report for a question with admin review workflow.",
+      "type": "object",
+      "properties": {
+        "flagId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "reason": { "type": "string", "enum": ["Incorrect answer", "Incorrect rationale", "Ambiguous question", "Typographical error", "Outdated information", "Duplicate question", "Other concern"] },
+        "comment": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["Pending", "Under Review", "Resolved", "Rejected"] },
+        "adminNotes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["flagId", "userId", "userEmail", "questionId", "subject", "reason", "comment", "status", "adminNotes", "createdAt", "updatedAt"]
+    },
+    "PersonalNote": {
+      "title": "PersonalNote",
+      "description": "Private study note attached to a specific question by a registered user.",
+      "type": "object",
+      "properties": {
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["noteId", "userId", "questionId", "subject", "content", "createdAt", "updatedAt"]
+    },
+    "StudyProgress": {
+      "title": "StudyProgress",
+      "description": "Registered user untimed study mode answer progress per question.",
+      "type": "object",
+      "properties": {
+        "progressId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "selectedAnswer": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "isCorrect": { "type": "boolean" },
+        "attempts": { "type": "number" },
+        "lastStudiedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["progressId", "userId", "questionId", "subject", "topic", "selectedAnswer", "isCorrect", "attempts", "lastStudiedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles (PII protected; owner read/limited update, admin read/status manage)."
+    },
+    "/usernames/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique username index for registration validation without exposing PII."
+    },
+    "/admins/{userId}": {
+      "schema": "AdminRegistry",
+      "description": "Trusted administrator UIDs (read-only for admins, no client writes)."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "BLEPP RPm question bank; active questions readable for Study/Mock Exam, writable only by admins."
+    },
+    "/mockExams/{examId}": {
+      "schema": { "$ref": "#/entities/MockExam" },
+      "description": "Mock exam configurations; active exams readable by guests/users, writable only by admins."
+    },
+    "/examAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Registered user exam history; owner read/create-only immutable records."
+    },
+    "/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Registered user bookmarked questions; owner only."
+    },
+    "/flags/{flagId}": {
+      "schema": { "$ref": "#/entities/FlagReport" },
+      "description": "Flagged question reports; user create/read own, admin read all and update review status."
+    },
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/PersonalNote" },
+      "description": "Private user study notes; owner read/write/delete, admin read if needed."
+    },
+    "/studyProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/StudyProgress" },
+      "description": "Registered user study mode progress; owner read/create/increment attempts."
+    }
+  }
+}

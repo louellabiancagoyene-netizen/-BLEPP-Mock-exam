@@ -1,0 +1,6 @@
+{
+  "name": "BLEPP 2027 Reviewer & Mock Exam",
+  "description": "Free Philippine PRC Board Licensure Examination for Psychologists and Psychometricians (BLEPP) 2027 reviewer, study mode, and timed mock examination platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
